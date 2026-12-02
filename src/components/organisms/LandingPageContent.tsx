@@ -26,6 +26,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { TalkToUsModal } from "@/components/organisms/TalkToUsModal";
+import { PackagesSection } from "@/components/organisms/PackagesSection";
 import { WhatsAppWidget } from "@/components/atoms/WhatsAppWidget";
 import { ChatbotWidget } from "@/components/atoms/ChatbotWidget";
 import { WaterfallHeroBackdrop } from "@/components/atoms/WaterfallHeroBackdrop";
@@ -156,6 +157,7 @@ const faqItems: FaqItem[] = [
 
 export const LandingPageContent = () => {
   const [isTalkToUsOpen, setIsTalkToUsOpen] = useState(false);
+  const [selectedModalService, setSelectedModalService] = useState<string | undefined>(undefined);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -296,6 +298,7 @@ export const LandingPageContent = () => {
             <a href="#services" className="hover:text-[#0F172A] transition-colors">Services</a>
             <a href="#process" className="hover:text-[#0F172A] transition-colors">Process</a>
             <a href="#solutions" className="hover:text-[#0F172A] transition-colors">Use Cases</a>
+            <a href="#packages" className="hover:text-[#0F172A] transition-colors">Packages</a>
             <a href="#portfolio" className="hover:text-[#0F172A] transition-colors">Portfolio</a>
             <a href="#faq" className="hover:text-[#0F172A] transition-colors">FAQ</a>
             <a href="#contact" className="hover:text-[#0F172A] transition-colors">Contact</a>
@@ -333,6 +336,7 @@ export const LandingPageContent = () => {
                 <a href="#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
                 <a href="#process" onClick={() => setMobileMenuOpen(false)}>Process</a>
                 <a href="#solutions" onClick={() => setMobileMenuOpen(false)}>Use Cases</a>
+                <a href="#packages" onClick={() => setMobileMenuOpen(false)}>Packages</a>
                 <a href="#portfolio" onClick={() => setMobileMenuOpen(false)}>Portfolio</a>
                 <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
@@ -938,6 +942,14 @@ export const LandingPageContent = () => {
           </div>
         </section>
 
+        {/* PACKAGES & PRICING SECTION */}
+        <PackagesSection
+          onSelectPackage={(serviceValue) => {
+            setSelectedModalService(serviceValue);
+            setIsTalkToUsOpen(true);
+          }}
+        />
+
         {/* PORTFOLIO & SHOWCASE SECTION */}
         <section id="portfolio" className="scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] border-t border-slate-200/70">
           <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
@@ -1324,8 +1336,13 @@ export const LandingPageContent = () => {
       </footer>
 
       <TalkToUsModal
+        key={selectedModalService || "default"}
         isOpen={isTalkToUsOpen}
-        onClose={() => setIsTalkToUsOpen(false)}
+        onClose={() => {
+          setIsTalkToUsOpen(false);
+          setSelectedModalService(undefined);
+        }}
+        defaultService={selectedModalService}
       />
 
       {toastMessage && (

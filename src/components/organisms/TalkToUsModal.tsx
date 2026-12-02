@@ -7,15 +7,16 @@ import { X, CheckCircle2, Shield, Send, Building2, User, Mail, Phone, MessageSqu
 interface TalkToUsModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultService?: string;
 }
 
-export const TalkToUsModal: React.FC<TalkToUsModalProps> = ({ isOpen, onClose }) => {
+export const TalkToUsModal: React.FC<TalkToUsModalProps> = ({ isOpen, onClose, defaultService }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     company: "",
-    serviceNeeded: "Website Building",
+    serviceNeeded: defaultService || "Website Building",
     message: "",
   });
 
@@ -192,11 +193,15 @@ export const TalkToUsModal: React.FC<TalkToUsModalProps> = ({ isOpen, onClose })
                       onChange={(e) => setFormData({ ...formData, serviceNeeded: e.target.value })}
                       className={fieldClassName}
                     >
+                      <option value="Launchpad — Starter Website ($299+)">Launchpad — Starter Website ($299+)</option>
+                      <option value="Growth Storefront — E-Commerce ($799+)">Growth Storefront — E-Commerce ($799+)</option>
+                      <option value="Scale Suite — Full Stack + AI ($2,500+)">Scale Suite — Full Stack + AI ($2,500+)</option>
+                      <option value="AI Chat & Lead Alerts">AI Lead &amp; Support Bot Add-On ($199 setup)</option>
+                      <option value="Monthly Care & Hosting Plan">Monthly Care &amp; Hosting Plan ($49/mo)</option>
                       <option value="Website Building">Custom Website Building</option>
                       <option value="Mobile App Development">Mobile App Development (iOS &amp; Android)</option>
                       <option value="AI Agent Building">Custom AI Agent Building &amp; Automation</option>
                       <option value="Web + Mobile + AI Package">Full Package: Website + Mobile App + AI</option>
-                      <option value="AI Chat & Lead Alerts">AI Website Chat &amp; Lead Alerts Add-On</option>
                     </select>
                   </div>
 
