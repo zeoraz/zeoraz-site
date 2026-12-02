@@ -16,6 +16,7 @@ import {
   Globe,
   Smartphone,
   Clock,
+  Mail,
   MessageSquare,
   Plus,
   Minus,
@@ -1296,6 +1297,7 @@ export const LandingPageContent = () => {
                   <a href="#services" className="hover:text-[#0F172A] transition-colors">Services</a>
                   <a href="#process" className="hover:text-[#0F172A] transition-colors">Process</a>
                   <a href="#solutions" className="hover:text-[#0F172A] transition-colors whitespace-nowrap">Use Cases</a>
+                  <a href="#packages" className="hover:text-[#0F172A] transition-colors">Packages</a>
                   <a href="#portfolio" className="hover:text-[#0F172A] transition-colors">Portfolio</a>
                   <a href="#faq" className="hover:text-[#0F172A] transition-colors">FAQ</a>
                   <a href="#contact" className="hover:text-[#0F172A] transition-colors">Contact</a>
@@ -1307,14 +1309,23 @@ export const LandingPageContent = () => {
                 <p className="text-[11px] sm:text-xs text-[#475569] max-w-xs leading-relaxed">
                   Ready to build your website, app, or AI agent? Let&apos;s map out the launch.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setIsTalkToUsOpen(true)}
-                  className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] sm:text-xs font-medium inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                <a
+                  href="mailto:info.zeoraz@gmail.com"
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors"
                 >
-                  <span>Get Started</span>
-                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                </button>
+                  <Mail className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+                  <span>info.zeoraz@gmail.com</span>
+                </a>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setIsTalkToUsOpen(true)}
+                    className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] sm:text-xs font-medium inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    <span>Get Started</span>
+                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
