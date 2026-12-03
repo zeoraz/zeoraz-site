@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { SnowfallOverlay } from "@/components/atoms/SnowfallOverlay";
+import { SantaSleighOverlay } from "@/components/atoms/SantaSleighOverlay";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
         <ThemeProvider>
           <SnowfallOverlay />
+          <SantaSleighOverlay />
           {children}
         </ThemeProvider>
       </body>
