@@ -103,6 +103,62 @@ const addOns = [
   },
 ];
 
+const DiscountTagBadge: React.FC = () => (
+  <div
+    aria-label="15% Off"
+    className="inline-flex items-center drop-shadow-[0_6px_12px_rgba(185,28,28,0.28)] select-none"
+  >
+    <svg
+      width="94"
+      height="48"
+      viewBox="0 0 110 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-[88px] sm:w-[96px] h-auto"
+    >
+      {/* Hang-tag body */}
+      <path
+        d="M24 4 H100 C104.418 4 108 7.582 108 12 V44 C108 48.418 104.418 52 100 52 H24 C20.5 52 17.2 50.3 15.1 47.5 L4.8 33.4 C2.4 30.2 2.4 25.8 4.8 22.6 L15.1 8.5 C17.2 5.7 20.5 4 24 4 Z"
+        fill="#B91C1C"
+      />
+      {/* Tag hole & string */}
+      <circle cx="23" cy="28" r="6.5" fill="#FFFFFF" />
+      <path
+        d="M17.5 23 C12 19 8 15 6 10"
+        stroke="#FFFFFF"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      {/* 15% */}
+      <text
+        x="67"
+        y="26"
+        textAnchor="middle"
+        fill="#FFFFFF"
+        fontSize="21"
+        fontWeight="900"
+        fontFamily="system-ui, -apple-system, sans-serif"
+      >
+        15%
+      </text>
+      {/* OFF pill */}
+      <rect x="42" y="31" width="50" height="15" rx="2.5" fill="#FFFFFF" />
+      <text
+        x="67"
+        y="42"
+        textAnchor="middle"
+        fill="#B91C1C"
+        fontSize="11"
+        fontWeight="900"
+        letterSpacing="2.5"
+        fontFamily="system-ui, -apple-system, sans-serif"
+      >
+        OFF
+      </text>
+    </svg>
+  </div>
+);
+
 export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackage }) => {
   const [currency, setCurrency] = useState<"USD" | "LKR">("USD");
 
@@ -150,16 +206,19 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
         </div>
 
         {/* 3 Core Package Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">
           {packageTiers.map((tier) => (
             <div
               key={tier.id}
-              className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${
+              className={`relative rounded-3xl p-6 sm:p-7 pt-8 sm:pt-9 flex flex-col justify-between transition-all ${
                 tier.featured
                   ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-xl shadow-slate-900/10"
                   : "bg-[#F8FAFC] text-[#0F172A] border border-slate-200/80 hover:border-[#2563EB]/40 hover:bg-white hover:shadow-lg"
               }`}
             >
+              <div className="absolute -top-4 right-5 -rotate-3 z-10 pointer-events-none">
+                <DiscountTagBadge />
+              </div>
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
