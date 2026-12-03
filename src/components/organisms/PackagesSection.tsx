@@ -13,7 +13,9 @@ interface PackageTier {
   badge: string;
   subtitle: string;
   usdPrice: string;
+  usdNowPrice: string;
   lkrPrice: string;
+  lkrNowPrice: string;
   timeline: string;
   serviceValue: string;
   featured?: boolean;
@@ -28,7 +30,9 @@ const packageTiers: PackageTier[] = [
     badge: "Starter Website",
     subtitle: "For startups, portfolios, and local businesses needing fast online credibility.",
     usdPrice: "$299",
+    usdNowPrice: "$254",
     lkrPrice: "LKR 65,000",
+    lkrNowPrice: "LKR 55,250",
     timeline: "5–7 days delivery",
     serviceValue: "Launchpad — Starter Website ($299+)",
     ctaLabel: "Start with Launchpad",
@@ -45,7 +49,9 @@ const packageTiers: PackageTier[] = [
     badge: "Most Popular",
     subtitle: "For retail brands and service businesses ready to capture orders and leads online.",
     usdPrice: "$799",
+    usdNowPrice: "$679",
     lkrPrice: "LKR 180,000",
+    lkrNowPrice: "LKR 153,000",
     timeline: "2–3 weeks delivery",
     serviceValue: "Growth Storefront — E-Commerce ($799+)",
     featured: true,
@@ -63,7 +69,9 @@ const packageTiers: PackageTier[] = [
     badge: "Full Stack + AI",
     subtitle: "For funded startups and growing teams needing web, mobile, and 24/7 AI automation.",
     usdPrice: "$2,500+",
+    usdNowPrice: "$2,125+",
     lkrPrice: "LKR 600,000+",
+    lkrNowPrice: "LKR 510,000+",
     timeline: "4–8 weeks delivery",
     serviceValue: "Scale Suite — Full Stack + AI ($2,500+)",
     ctaLabel: "Request Scale Suite",
@@ -250,10 +258,22 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
                   {tier.subtitle}
                 </p>
 
-                <div className="mb-6 pb-5 border-b border-current/10">
+                <div className="mb-6 pb-5 border-b border-current/10 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`text-sm sm:text-base font-semibold line-through decoration-red-500 decoration-2 ${
+                        tier.featured ? "text-slate-400" : "text-[#64748B]"
+                      }`}
+                    >
+                      {currency === "USD" ? tier.usdPrice : tier.lkrPrice}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-red-500">
+                      Now
+                    </span>
+                  </div>
                   <div className="flex items-baseline gap-2">
                     <span className="text-3xl sm:text-4xl font-bold tracking-tight">
-                      {currency === "USD" ? tier.usdPrice : tier.lkrPrice}
+                      {currency === "USD" ? tier.usdNowPrice : tier.lkrNowPrice}
                     </span>
                     <span
                       className={`text-xs ${
