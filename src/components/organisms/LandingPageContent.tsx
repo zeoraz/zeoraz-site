@@ -1301,6 +1301,7 @@ export const LandingPageContent = () => {
                   <a href="#portfolio" className="hover:text-[#0F172A] transition-colors">Portfolio</a>
                   <a href="#faq" className="hover:text-[#0F172A] transition-colors">FAQ</a>
                   <a href="#contact" className="hover:text-[#0F172A] transition-colors">Contact</a>
+                  <Link href="/policies" className="hover:text-[#0F172A] transition-colors">Company Policy</Link>
                 </div>
               </div>
 
