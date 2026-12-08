@@ -301,6 +301,7 @@ export const LandingPageContent = () => {
             <a href="#solutions" className="hover:text-[#0F172A] transition-colors">Use Cases</a>
             <a href="#packages" className="hover:text-[#0F172A] transition-colors">Packages</a>
             <a href="#portfolio" className="hover:text-[#0F172A] transition-colors">Portfolio</a>
+            <Link href="/resources" className="hover:text-[#0F172A] transition-colors">Startup Stack</Link>
             <a href="#faq" className="hover:text-[#0F172A] transition-colors">FAQ</a>
             <a href="#contact" className="hover:text-[#0F172A] transition-colors">Contact</a>
           </div>
@@ -339,6 +340,7 @@ export const LandingPageContent = () => {
                 <a href="#solutions" onClick={() => setMobileMenuOpen(false)}>Use Cases</a>
                 <a href="#packages" onClick={() => setMobileMenuOpen(false)}>Packages</a>
                 <a href="#portfolio" onClick={() => setMobileMenuOpen(false)}>Portfolio</a>
+                <Link href="/resources" onClick={() => setMobileMenuOpen(false)}>Startup Stack</Link>
                 <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
               </div>
@@ -1301,6 +1303,7 @@ export const LandingPageContent = () => {
                   <a href="#portfolio" className="hover:text-[#0F172A] transition-colors">Portfolio</a>
                   <a href="#faq" className="hover:text-[#0F172A] transition-colors">FAQ</a>
                   <a href="#contact" className="hover:text-[#0F172A] transition-colors">Contact</a>
+                  <Link href="/resources" className="hover:text-[#0F172A] transition-colors">Startup Stack</Link>
                   <Link href="/policies" className="hover:text-[#0F172A] transition-colors">Company Policy</Link>
                 </div>
               </div>
