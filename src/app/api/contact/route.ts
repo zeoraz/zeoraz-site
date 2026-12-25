@@ -52,23 +52,38 @@ function saveInquiryLocally(entry: {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+    const honeypot = typeof body?.website === "string" ? body.website.trim() : "";
+    if (honeypot) {
+      return NextResponse.json({ success: true });
+    }
+
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const email = typeof body?.email === "string" ? body.email.trim() : "";
-    const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
-    const company = typeof body?.company === "string" ? body.company.trim() : "";
+    const phone = typeof body?.phone === "string" ? body.phone.trim().slice(0, 40) : "";
+    const company = typeof body?.company === "string" ? body.company.trim().slice(0, 120) : "";
     const serviceNeeded =
       typeof body?.serviceNeeded === "string" && body.serviceNeeded.trim()
-        ? body.serviceNeeded.trim()
+        ? body.serviceNeeded.trim().slice(0, 200)
         : "Website Building";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
 
-    if (!name || name.length < 2) {
-      return NextResponse.json({ error: "Please enter a valid name (at least 2 characters)" }, { status: 400 });
+    if (!name || name.length < 2 || name.length > 100) {
+      return NextResponse.json(
+        { error: "Please enter a valid name (2–100 characters)" },
+        { status: 400 }
+      );
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email)) {
+    if (!email || email.length > 254 || !emailRegex.test(email)) {
       return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
+    }
+
+    if (!message || message.length < 5 || message.length > 3000) {
+      return NextResponse.json(
+        { error: "Please provide project details (5–3,000 characters)" },
+        { status: 400 }
+      );
     }
 
     // Store submission in MongoDB first (bounded timeout so unreachable clusters do not stall)

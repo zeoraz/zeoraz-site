@@ -174,6 +174,7 @@ export const LandingPageContent = () => {
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
+  const [contactWebsite, setContactWebsite] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState<{
@@ -221,12 +222,14 @@ export const LandingPageContent = () => {
       errors.name = "Please enter your name";
     } else if (nameTrimmed.length < 2) {
       errors.name = "Name must be at least 2 characters";
+    } else if (nameTrimmed.length > 100) {
+      errors.name = "Name must be 100 characters or fewer";
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailTrimmed) {
       errors.email = "Please enter your email address";
-    } else if (!emailRegex.test(emailTrimmed)) {
+    } else if (emailTrimmed.length > 254 || !emailRegex.test(emailTrimmed)) {
       errors.email = "Please enter a valid email address (e.g. name@company.com)";
     }
 
@@ -234,6 +237,8 @@ export const LandingPageContent = () => {
       errors.message = "Please describe your project requirements";
     } else if (messageTrimmed.length < 5) {
       errors.message = "Please provide at least 5 characters describing your project";
+    } else if (messageTrimmed.length > 3000) {
+      errors.message = "Project details must be 3,000 characters or fewer";
     }
 
     setFormErrors(errors);
@@ -257,6 +262,7 @@ export const LandingPageContent = () => {
           email: contactEmail.trim(),
           serviceNeeded: selectedServices.join(", ") || "Website Building",
           message: contactMessage.trim(),
+          website: contactWebsite,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -1129,6 +1135,16 @@ export const LandingPageContent = () => {
                 noValidate
                 className="space-y-5 sm:space-y-6 bg-[#F8FAFC] p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs"
               >
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={contactWebsite}
+                  onChange={(e) => setContactWebsite(e.target.value)}
+                  className="hidden"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#334155] mb-2">
@@ -1137,6 +1153,7 @@ export const LandingPageContent = () => {
                     <input
                       type="text"
                       required
+                      maxLength={100}
                       placeholder="Your name"
                       value={contactName}
                       onChange={(e) => {
@@ -1162,6 +1179,7 @@ export const LandingPageContent = () => {
                     <input
                       type="email"
                       required
+                      maxLength={254}
                       placeholder="you@company.com"
                       value={contactEmail}
                       onChange={(e) => {
@@ -1189,6 +1207,7 @@ export const LandingPageContent = () => {
                   <textarea
                     rows={4}
                     required
+                    maxLength={3000}
                     placeholder="Tell us about your website or mobile app idea, key features, and target timeline..."
                     value={contactMessage}
                     onChange={(e) => {
